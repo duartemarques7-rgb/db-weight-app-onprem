@@ -1,0 +1,28 @@
+# requirements.txt  (updated for on-prem SQL Server backend)
+
+# Web framework
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# Config
+pyyaml>=6.0
+
+# ── Backend drivers ───────────────────────────────────────────────────────────
+# On-premise SQL Server (new)
+pyodbc>=5.1.0
+
+# Lakebase (keep for optional use)
+psycopg2-binary>=2.9.9
+
+# UC Delta (keep for optional use)
+databricks-sql-connector>=3.1.0
+
+# ── Databricks SDK ────────────────────────────────────────────────────────────
+# Used for secret retrieval and notebook-mode deployment
+databricks-sdk>=0.28.0
+
+# ── Optional: LLM / Model Serving ────────────────────────────────────────────
+httpx>=0.27.0
+
+# HTTP (fallback secret retrieval)
+requests>=2.31.0

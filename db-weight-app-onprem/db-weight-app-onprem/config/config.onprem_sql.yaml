@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# config/config.onprem_sql.yaml
+#
+# On-premise SQL Server backend via Databricks UC Secret Scope.
+# All sensitive values are stored in a Databricks Secret Scope and referenced
+# here by key name — no plaintext credentials ever live in this file.
+#
+# HOW TO USE:
+#   1. Create the secret scope and add keys (see setup/setup_onprem_sql.py)
+#   2. Fill in the non-secret values below (host, database, secret scope name)
+#   3. Deploy:  python3 deploy.py config/config.onprem_sql.yaml --profile DEFAULT
+# ─────────────────────────────────────────────────────────────────────────────
+
+store_backend: onprem_sql          # selects backend/store/onprem_sql.py
+
+# ── On-premise SQL Server connection ─────────────────────────────────────────
+onprem_sql:
+  # Non-secret connection parameters (safe to commit)
+  host: "<YOUR_SQL_SERVER_HOST>"          # e.g. sqlserver.corp.example.com
+  port: 1433
+  database: "GLOBAL"
+  driver: "ODBC Driver 18 for SQL Server" # driver installed on Databricks runtime
+
+  # Target table (fully qualified — schema.table within the GLOBAL database)
+  table: "SAP_PAD_SUSTAINABILITY_component_DEV"
+
+  # UC Secret Scope — the scope must exist and the app's service principal
+  # must have READ permission on it.
+  secret_scope: "onprem-sql-secrets"     # name you chose when creating the scope
+
+  # Secret keys within the scope (the *keys*, not the values)
+  username_key: "sql-username"           # key holding the SQL login username
+  password_key: "sql-password"           # key holding the SQL login password
+
+# ── Databricks workspace / app deployment ────────────────────────────────────
+databricks:
+  app_name: "sap-sustainability-app"
+  # The workspace path where the app source is imported to.
+  # Must be writable by your user or the deploying service principal.
+  workspace_path: "/Workspace/Apps/sap-sustainability-app"
+
+# ── Optional: LLM / Model Serving (leave blank to disable AI weight suggest) ─
+llm:
+  enabled: false
+  endpoint: ""          # e.g. /serving-endpoints/my-llm/invocations

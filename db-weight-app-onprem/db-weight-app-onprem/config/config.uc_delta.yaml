@@ -1,0 +1,13 @@
+# config/config.uc_delta.yaml — Unity Catalog Delta backend (original v2)
+store_backend: uc_delta
+uc_delta:
+  host: "<WORKSPACE_HOST>"
+  http_path: "<SQL_WAREHOUSE_HTTP_PATH>"
+  catalog: "main"
+  schema: "jnj_packaging"
+databricks:
+  app_name: "jnj-packaging-tracker"
+  workspace_path: "/Workspace/Apps/jnj-packaging-tracker"
+llm:
+  enabled: false
+  endpoint: ""

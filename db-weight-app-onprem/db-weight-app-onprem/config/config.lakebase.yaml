@@ -1,0 +1,17 @@
+# config/config.lakebase.yaml — Lakebase (Postgres) backend (original v2)
+store_backend: lakebase
+lakebase:
+  host: "<LAKEBASE_HOST>"
+  port: 5432
+  database: "<DATABASE>"
+  schema: "public"
+  username: "<USERNAME>"
+  token_url: "<TOKEN_URL>"
+  client_id: "<CLIENT_ID>"
+  client_secret: "<CLIENT_SECRET>"
+databricks:
+  app_name: "jnj-packaging-tracker"
+  workspace_path: "/Workspace/Apps/jnj-packaging-tracker"
+llm:
+  enabled: false
+  endpoint: ""

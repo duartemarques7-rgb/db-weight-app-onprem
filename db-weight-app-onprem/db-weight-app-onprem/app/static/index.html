@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAP Sustainability App</title>
+  <style>
+    body { font-family: sans-serif; margin: 40px; background: #f5f5f5; }
+    h1 { color: #c8102e; }
+    .card { background: white; border-radius: 8px; padding: 24px; margin: 16px 0; box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+    code { background: #eee; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+    a { color: #c8102e; }
+  </style>
+</head>
+<body>
+  <h1>SAP Sustainability Component App</h1>
+  <div class="card">
+    <p>The pre-built React UI bundle is not included in this repository.
+    The FastAPI backend is fully functional — use the API directly or
+    replace this file with your compiled Vite/React build.</p>
+    <p>Backend status: <a href="/health">/health</a> &nbsp;|&nbsp;
+    <a href="/api/v1/_diag">/api/v1/_diag</a> &nbsp;|&nbsp;
+    <a href="/api/v1/components">/api/v1/components</a></p>
+  </div>
+  <div class="card">
+    <h3>Quick API reference</h3>
+    <ul>
+      <li><code>GET /api/v1/components</code> — list all SAP components</li>
+      <li><code>GET /api/v1/components?search=term</code> — search</li>
+      <li><code>GET /api/v1/components/{id}</code> — single component</li>
+      <li><code>GET /api/v1/stats/summary</code> — top-line metrics</li>
+      <li><code>GET /api/v1/stats/by-material-type</code></li>
+      <li><code>GET /api/v1/stats/by-region</code></li>
+    </ul>
+  </div>
+</body>
+</html>
